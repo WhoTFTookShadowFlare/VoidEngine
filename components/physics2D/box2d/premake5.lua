@@ -2,6 +2,10 @@ local module = {}
 
 module.libPath = path.join(path.getdirectory(_SCRIPT), "box2d")
 
+function module.flagDeps()
+	dependson { "Box2D" }
+end
+
 function module.runCodegen(includeSection, entrySection)
     if includeSection == nil or type(includeSection) ~= "table" then
 		print("[FATAL] Failed to do codegen for OpenGL, includeSection is not codegen")
@@ -23,7 +27,7 @@ function module.setupProject()
         cdialect "C17"
         location(module.libPath)
 		targetdir(path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}"))
-        objdir(path.join(_MAIN_SCRIPT_DIR, "obj/%{cfg.platform}/%{cfg.buildcfg}"))
+        objdir(path.join(_MAIN_SCRIPT_DIR, "obj/%{cfg.platform}/%{cfg.buildcfg}/box2d"))
 
         filter "platforms:Windows"
             links { "kernel32" }
@@ -42,7 +46,10 @@ function module.applyUses()
     links { "Box2D" }
 
     includedirs { path.getdirectory(module.libPath) }
-    files { path.join(path.getdirectory(module.libPath), "**.cpp") }
+end
+
+function module.gatherSource()
+	files { path.join(path.getdirectory(module.libPath), "**.cpp") }
     removefiles { path.join(module.libPath, "**.cpp") }
 end
 

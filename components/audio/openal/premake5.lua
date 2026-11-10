@@ -14,6 +14,10 @@ module.buildArgs = table.concat({
 	""
 }, " ")
 
+function module.flagDeps()
+	dependson { "OpenALBuild" }
+end
+
 function module.runCodegen(includeSection, entrySection)
 	if includeSection == nil or type(includeSection) ~= "table" then
 		print("[FATAL] Failed to do codegen for OpenAL, includeSection is not codegen")
@@ -24,7 +28,7 @@ function module.runCodegen(includeSection, entrySection)
 		os.exit(1, true)
 	end
 
-
+-- TODO: fix the lack of codegen
 end
 
 function module.use()
@@ -32,10 +36,6 @@ function module.use()
 		print("[WARN] Cannot use OpenAL, --disable-openal was passed")
 		return
 	end
-
-	files {
-		path.getrelative(path.getdirectory(_SCRIPT), path.join(path.getdirectory(module.libPath), "*.cpp"))
-	}
 
 	includedirs {
 		path.join(module.libPath, "include"),
@@ -49,6 +49,12 @@ function module.use()
 	else
 		links { "openal" }
 	end
+end
+
+function module.gatherSource()
+	files {
+		path.getrelative(path.getdirectory(_SCRIPT), path.join(path.getdirectory(module.libPath), "*.cpp"))
+	}
 end
 
 function module.setupProject()

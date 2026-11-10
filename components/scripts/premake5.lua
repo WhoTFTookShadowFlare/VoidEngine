@@ -23,6 +23,15 @@ for _, v in pairs(os.matchdirs(
 	}
 end
 
+function module.flagDeps()
+	for _, v in pairs(module.components) do
+		if v.enabled then
+			filter {}
+			v.flagDeps()
+		end
+	end
+end
+
 local currentScript = _SCRIPT
 function module.runCodegen()
     local targetFile = path.join(path.getabsolute(path.getdirectory(currentScript)), "../../generated/script_engine_load_order.hpp")
@@ -72,6 +81,14 @@ function module.applyUses()
     for _, v in pairs(module.components) do
 		if v.enabled then
 			v.use()
+		end
+	end
+end
+
+function module.gatherSource()
+    for _, v in pairs(module.components) do
+		if v.enabled then
+			v.gatherSource()
 		end
 	end
 end
