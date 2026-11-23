@@ -33,8 +33,17 @@ project("TomlBuild")
 	buildcommands {
 		"{MKDIR} " .. tomlBuildDir,
 		"cmake " .. module.buildArgs .. cmake.getOutputArgs() .. "-S " .. tomlSrcDir .. " -B " .. tomlBuildDir,
-		"cmake --build " .. tomlBuildDir
 	}
+
+	filter "configurations:Debug"
+		buildcommands {
+			"cmake --build " .. tomlBuildDir .. " --config Debug"
+		}
+	filter "configurations:Release"
+		buildcommands {
+			"cmake --build " .. tomlBuildDir .. " --config Release"
+		}
+	filter {}
 
 	cmake.setupBuildCleanup(module.libPath)
 

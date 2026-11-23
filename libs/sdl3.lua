@@ -36,8 +36,17 @@ project("SDL3Build")
 	buildcommands {
 		"{MKDIR} " .. SDL3BuildDir,
 		"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. " -S " .. SDL3SrcDir .. " -B " .. SDL3BuildDir,
-		"cmake --build " .. SDL3BuildDir
 	}
+
+	filter "configurations:Debug"
+		buildcommands {
+			"cmake --build " .. SDL3BuildDir .. " --config Debug"
+		}
+	filter "configurations:Release"
+		buildcommands {
+			"cmake --build " .. SDL3BuildDir .. " --config Release"
+		}
+	filter {}
 
 	cmake.setupBuildCleanup(module.libPath)
 

@@ -69,8 +69,17 @@ function module.setupProject()
 		buildcommands {
 			"{MKDIR} " .. OpenALBuildDir,
 			"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. " -S " .. OpenALBuildSrcDir .. " -B " .. OpenALBuildDir,
-			"cmake --build " .. OpenALBuildDir
 		}
+
+		filter "configurations:Debug"
+			buildcommands {
+				"cmake --build " .. OpenALBuildDir .. " --config Debug"
+			}
+		filter "configurations:Release"
+			buildcommands {
+				"cmake --build " .. OpenALBuildDir .. " --config Release"
+			}
+		filter {}
 
 		cmake.setupBuildCleanup(module.libPath)
 

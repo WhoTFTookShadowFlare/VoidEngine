@@ -55,9 +55,18 @@ project("AssimpBuild")
 
 	buildcommands {
 		"{MKDIR} " .. assimpBuildDir,
-		"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. "-S " .. assimpSrcDir .. " -B " .. assimpBuildDir,
-		"cmake --build " .. assimpBuildDir
+		"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. "-S " .. assimpSrcDir .. " -B " .. assimpBuildDir
 	}
+
+	filter "configurations:Debug"
+		buildcommands {
+			"cmake --build " .. assimpBuildDir .. " --config Debug"
+		}
+	filter "configurations:Release"
+		buildcommands {
+			"cmake --build " .. assimpBuildDir .. " --config Release"
+		}
+	filter {}
 
 	if utils.isVS() then
 		buildcommands {

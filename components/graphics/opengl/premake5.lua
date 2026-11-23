@@ -73,7 +73,19 @@ function module.setupProject()
 		buildcommands {
 			"{MKDIR} " .. GLBindingBuildDir,
 			"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. " -S " .. GLBindingSrcDir .. " -B " .. GLBindingBuildDir,
-			"cmake --build " .. GLBindingBuildDir,
+		}
+
+		filter "configurations:Debug"
+			buildcommands {
+				"cmake --build " .. GLBindingBuildDir .. " --config Debug"
+			}
+		filter "configurations:Release"
+			buildcommands {
+				"cmake --build " .. GLBindingBuildDir .. " --config Release"
+			}
+		filter {}
+
+		buildcommands {
 			"{MKDIR} " .. path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}")
 		}
 
