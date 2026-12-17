@@ -24,6 +24,9 @@ project "VoidEngine"
 	files { "src/**.cpp" }
 	includedirs { "generated" }
 
+	components.flagDeps()
+	components.gatherSource()
+
 	libs.glm.use()
 	libs.stb.use()
 	libs.sdl3.use()
@@ -62,6 +65,8 @@ function module.addVoidEngine()
 	kind("StaticLib")
 
 	targetdir(path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}"))
+
+	components.flagDeps()
 
 	libs.setupExternal()
 	components.setupExternal()

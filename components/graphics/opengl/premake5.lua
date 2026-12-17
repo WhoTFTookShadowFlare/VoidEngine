@@ -15,6 +15,10 @@ module.buildArgs = table.concat({
 	""
 }, " ")
 
+function module.flagDeps()
+	dependson { "GLBindingBuild" }
+end
+
 function module.runCodegen(includeSection, entrySection)
 	if includeSection == nil or type(includeSection) ~= "table" then
 		print("[FATAL] Failed to do codegen for OpenGL, includeSection is not codegen")
@@ -44,12 +48,7 @@ function module.use()
 		path.join(module.libPath, "build", "source/include"),
 		path.getdirectory(module.libPath)
 	}
-	dependson { "GLBindingBuild" }
 	uses { "GLBindingBuild" }
-
-	files {
-		path.getrelative(path.getdirectory(_SCRIPT), path.join(path.getdirectory(module.libPath), "*.cpp"))
-	}
 
 	if utils.isVS() then
 		filter "configurations:Debug"
@@ -74,7 +73,19 @@ function module.setupProject()
 		buildcommands {
 			"{MKDIR} " .. GLBindingBuildDir,
 			"cmake " .. cmake.getOutputArgs() .. module.buildArgs .. " -S " .. GLBindingSrcDir .. " -B " .. GLBindingBuildDir,
-			"cmake --build " .. GLBindingBuildDir,
+		}
+
+		filter "configurations:Debug"
+			buildcommands {
+				"cmake --build " .. GLBindingBuildDir .. " --config Debug"
+			}
+		filter "configurations:Release"
+			buildcommands {
+				"cmake --build " .. GLBindingBuildDir .. " --config Release"
+			}
+		filter {}
+
+		buildcommands {
 			"{MKDIR} " .. path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}")
 		}
 
@@ -108,8 +119,12 @@ function module.setupProject()
 
 		usage "PUBLIC"
 			libdirs { path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}") }
+end
 
-		
+function module.gatherSource()
+	files {
+		path.getrelative(path.getdirectory(_SCRIPT), path.join(path.getdirectory(module.libPath), "*.cpp"))
+	}
 end
 
 function module.setupExternal()

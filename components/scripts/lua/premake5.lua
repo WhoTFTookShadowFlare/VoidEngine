@@ -5,6 +5,10 @@ local utils = dofile("../../../utils.lua")
 
 module.libPath = path.join(path.getdirectory(path.getabsolute(_SCRIPT)), "lua")
 
+function module.flagDeps()
+	dependson { "Lua" }
+end
+
 function module.runCodegen(includeSection, entrySection)
 	if includeSection == nil or type(includeSection) ~= "table" then
 		print("[FATAL] Failed to do codegen for Lua, includeSection is not codegen")
@@ -23,7 +27,7 @@ function module.setupProject()
 	project "Lua"
 		kind "SharedLib"
 		targetdir(path.join(_MAIN_SCRIPT_DIR, "bin/%{cfg.buildcfg}"))
-        objdir(path.join(_MAIN_SCRIPT_DIR, "obj/%{cfg.platform}/%{cfg.buildcfg}/box2d"))
+        objdir(path.join(_MAIN_SCRIPT_DIR, "obj/%{cfg.platform}/%{cfg.buildcfg}/lua"))
 		location(module.libPath)
 		language "C"
 		if utils.isVS() then
@@ -52,16 +56,17 @@ function module.setupProject()
 			optimize "On"
 end
 
+function module.gatherSource()
+	files {
+		path.join(path.getdirectory(module.libPath), "**.cpp")
+	}
+end
+
 function module.use()
-	print("links Lua")
 	links { "Lua" }
 	includedirs {
 		module.libPath,
 		path.getdirectory(module.libPath)
-	}
-
-	files {
-		path.join(path.getdirectory(module.libPath), "**.cpp")
 	}
 end
 

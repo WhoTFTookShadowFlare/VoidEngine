@@ -5,6 +5,13 @@ components.audio = include("audio")
 components.physics2D = include("physics2D")
 components.scripts = include("scripts")
 
+function components.flagDeps()
+	components.graphics.flagDeps()
+	components.audio.flagDeps()
+	components.physics2D.flagDeps()
+	components.scripts.flagDeps()
+end
+
 function components.runCodegen()
 	components.graphics.runCodegen()
 	components.audio.runCodegen()
@@ -24,6 +31,13 @@ function components.applyUses()
 	components.audio.applyUses()
 	components.physics2D.applyUses()
 	components.scripts.applyUses()
+end
+
+function components.gatherSource()
+	components.graphics.gatherSource()
+	components.audio.gatherSource()
+	components.physics2D.gatherSource()
+	components.scripts.gatherSource()
 end
 
 function components.setupExternal()

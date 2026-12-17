@@ -18,4 +18,8 @@ function module.isXCode()
 	return string.find(tostring(_ACTION), "xcode")
 end
 
+function module.isBuilding()
+	return (module.isVS() or module.isGMake() or module.isCodeLite() or module.isXCode())
+end
+
 return module

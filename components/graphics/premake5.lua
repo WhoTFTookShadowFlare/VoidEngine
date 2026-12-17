@@ -23,6 +23,14 @@ for _, v in pairs(os.matchdirs(
 	}
 end
 
+function module.flagDeps()
+	for _, v in pairs(module.components) do
+		if v.enabled then
+			filter {}
+			v.flagDeps()
+		end
+	end
+end
 
 local currentScript = _SCRIPT
 function module.runCodegen()
@@ -64,17 +72,26 @@ end
 
 function module.applyUses()
 	for _, v in pairs(module.components) do
-		filter {}
 		if v.enabled then
+			filter {}
 			v.use()
+		end
+	end
+end
+
+function module.gatherSource()
+	for _, v in pairs(module.components) do
+		if v.enabled then
+			filter {}
+			v.gatherSource()
 		end
 	end
 end
 
 function module.setupProjects()
 	for _, v in pairs(module.components) do
-		filter {}
 		if v.enabled then
+			filter {}
 			v.setupProject()
 		end
 	end
@@ -82,8 +99,8 @@ end
 
 function module.setupExternal()
 	for _, v in pairs(module.components) do
-		filter {}
 		if v.enabled then
+			filter {}
 			v.setupExternal()
 		end
 	end
